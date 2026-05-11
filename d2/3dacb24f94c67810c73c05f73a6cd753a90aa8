@@ -1,0 +1,30 @@
+src/terminal/Screen.zig
+  s_3e09caf21edf8d::t_61328cd273e51e 2435-2442
+  s_3e09caf21edf8d::t_99d2a0fdbe7da2 2472
+src/Surface.zig
+  s_3e09caf21edf8d::t_cfdf2aa3f44ae3 1898,1901-1907,1914,1920
+"macos/Sources/Ghostty/Surface View/SurfaceView_AppKit.swift"
+  s_3e09caf21edf8d::t_3a0a16883445d1 294-295,315-316
+src/apprt/embedded.zig
+  s_3e09caf21edf8d::t_0c0e0d70d89362 1378-1385
+  s_3e09caf21edf8d::t_45756583064f09 1652-1655,1675,1682,1690
+  s_3e09caf21edf8d::t_ee7d3077afb760 2239-2241
+include/ghostty.h
+  s_3e09caf21edf8d::t_a02781ca650272 441-448
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.4",
+  "base_commit_sha": "d23dacb24f94c67810c73c05f73a6cd753a90aa8",
+  "prompts": {},
+  "sessions": {
+    "s_3e09caf21edf8d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c803c1d6-4236-4520-9ef3-82138644e244",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "AT <atxiesz@gmail.com>"
+    }
+  }
+}
