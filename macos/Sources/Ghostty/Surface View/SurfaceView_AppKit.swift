@@ -291,7 +291,8 @@ extension Ghostty {
                         coord: GHOSTTY_POINT_COORD_BOTTOM_RIGHT,
                         x: 0,
                         y: 0),
-                    rectangle: false)
+                    rectangle: false,
+                    unwrap: true)
                 guard ghostty_surface_read_text(surface, sel, &text) else { return "" }
                 defer { ghostty_surface_free_text(surface, &text) }
                 return String(cString: text.text)
@@ -311,7 +312,8 @@ extension Ghostty {
                         coord: GHOSTTY_POINT_COORD_BOTTOM_RIGHT,
                         x: 0,
                         y: 0),
-                    rectangle: false)
+                    rectangle: false,
+                    unwrap: true)
                 guard ghostty_surface_read_text(surface, sel, &text) else { return "" }
                 defer { ghostty_surface_free_text(surface, &text) }
                 return String(cString: text.text)

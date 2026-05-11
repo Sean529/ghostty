@@ -1375,6 +1375,14 @@ pub const CAPI = struct {
         tl: Point,
         br: Point,
         rectangle: bool,
+        /// When true (the historical default), `ghostty_surface_read_text`
+        /// joins soft-wrapped rows into a single logical line without a
+        /// newline — what clipboard/paste consumers want. Set false to
+        /// preserve visual row structure: every visual row in the selection
+        /// is followed by `\n` regardless of soft-wrap state. Byte-stream
+        /// mirrors that re-render in a wider terminal need this so
+        /// full-width source rows don't horizontally concatenate.
+        unwrap: bool,
 
         fn core(
             self: Selection,
@@ -1641,8 +1649,10 @@ pub const CAPI = struct {
         // If we don't have a selection, do nothing.
         const core_sel = core_surface.io.terminal.screens.active.selection orelse return false;
 
-        // Read the text from the selection.
-        return readTextLocked(surface, core_sel, result);
+        // Read the text from the selection. Preserve historical
+        // unwrap=true behavior for the user-selection path; that one is
+        // copy/paste-adjacent and downstream consumers expect joined lines.
+        return readTextLocked(surface, core_sel, result, .{ .unwrap = true });
     }
 
     /// Read some arbitrary text from the surface.
@@ -1662,13 +1672,14 @@ pub const CAPI = struct {
             surface.core_surface.renderer_state.terminal.screens.active,
         ) orelse return false;
 
-        return readTextLocked(surface, core_sel, result);
+        return readTextLocked(surface, core_sel, result, .{ .unwrap = sel.unwrap });
     }
 
     fn readTextLocked(
         surface: *Surface,
         core_sel: terminal.Selection,
         result: *Text,
+        opts: CoreSurface.DumpTextOpts,
     ) bool {
         const core_surface = &surface.core_surface;
 
@@ -1676,6 +1687,7 @@ pub const CAPI = struct {
         const text = core_surface.dumpTextLocked(
             global.alloc,
             core_sel,
+            opts,
         ) catch |err| {
             log.warn("error reading text err={}", .{err});
             return false;
@@ -2224,8 +2236,9 @@ pub const CAPI = struct {
                 ) orelse return false;
             };
 
-            // Read the selection
-            return readTextLocked(ptr, sel, result);
+            // Read the selection. Quicklook expects a single logical word,
+            // so keep the historical unwrap=true behavior.
+            return readTextLocked(ptr, sel, result, .{ .unwrap = true });
         }
 
         export fn ghostty_inspector_metal_init(ptr: *Inspector, device: objc.c.id) bool {

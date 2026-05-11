@@ -1895,8 +1895,15 @@ pub fn dumpText(
 ) !Text {
     self.renderer_state.mutex.lock();
     defer self.renderer_state.mutex.unlock();
-    return try self.dumpTextLocked(alloc, sel);
+    return try self.dumpTextLocked(alloc, sel, .{});
 }
+
+pub const DumpTextOpts = struct {
+    /// Forwarded to `Screen.SelectionString.unwrap`. Default true preserves
+    /// the historical paste/clipboard behavior; set false to keep visual
+    /// row structure for downstream renderers with a different cell width.
+    unwrap: bool = true,
+};
 
 /// Same as `dumpText` but assumes the renderer state mutex is already
 /// held.
@@ -1904,11 +1911,13 @@ pub fn dumpTextLocked(
     self: *Surface,
     alloc: Allocator,
     sel: terminal.Selection,
+    opts: DumpTextOpts,
 ) !Text {
     // Read out the text
     const text = try self.io.terminal.screens.active.selectionString(alloc, .{
         .sel = sel,
         .trim = false,
+        .unwrap = opts.unwrap,
     });
     errdefer alloc.free(text);
 

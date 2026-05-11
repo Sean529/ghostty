@@ -2432,6 +2432,14 @@ pub const SelectionString = struct {
     /// If true, trim whitespace around the selection.
     trim: bool = true,
 
+    /// If true (default), soft-wrapped rows are joined without a newline,
+    /// matching the historical paste/clipboard behavior. Set false to
+    /// preserve visual row structure: every visual row in the selection
+    /// is followed by a `\n` regardless of soft-wrap state. The latter
+    /// is what byte-stream mirrors need so a wider downstream renderer
+    /// doesn't horizontally concatenate full-width source rows.
+    unwrap: bool = true,
+
     /// If non-null, a stringmap will be written here. This will use
     /// the same allocator as the call to selectionString. The string will
     /// be duplicated here and in the return value so both must be freed.
@@ -2461,7 +2469,7 @@ pub fn selectionString(
         self,
         .{
             .emit = .plain,
-            .unwrap = true,
+            .unwrap = opts.unwrap,
             .trim = opts.trim,
         },
     );

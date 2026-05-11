@@ -438,6 +438,14 @@ typedef struct {
   ghostty_point_s top_left;
   ghostty_point_s bottom_right;
   bool rectangle;
+  // When true (historical default), `ghostty_surface_read_text` joins
+  // soft-wrapped rows into a single logical line without a newline -- what
+  // clipboard / paste consumers want. Set false to preserve visual row
+  // structure: every visual row in the selection is followed by '\n'
+  // regardless of soft-wrap state. Byte-stream mirrors that re-render in
+  // a wider terminal need this so full-width source rows don't
+  // horizontally concatenate.
+  bool unwrap;
 } ghostty_selection_s;
 
 typedef struct {
